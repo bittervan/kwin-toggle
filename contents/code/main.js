@@ -45,12 +45,12 @@ let currentTerminalLoseFocus = false;
 
 // Functions for showing / hiding terminal
 function showTerminal(window) {
-    const windowWasOnAllDesktops = window.onAllDesktops;
-    workspace.sendClientToScreen(window, workspace.activeScreen);
-    window.onAllDesktops = true;
+    // const windowWasOnAllDesktops = window.onAllDesktops;
+    // workspace.sendClientToScreen(window, workspace.activeScreen);
+    // window.onAllDesktops = true;
     window.minimized = false;
     workspace.activeWindow = window;
-    window.onAllDesktops = windowWasOnAllDesktops;
+    // window.onAllDesktops = windowWasOnAllDesktops;
     currentTerminalLoseFocus = false;
 }
 function hideTerminal(window) {
