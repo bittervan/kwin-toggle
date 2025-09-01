@@ -41,6 +41,8 @@ function launchTerminal() {
     );
 }
 
+let currentTerminalLoseFocus = false;
+
 // Functions for showing / hiding terminal
 function showTerminal(window) {
     const windowWasOnAllDesktops = window.onAllDesktops;
@@ -49,6 +51,7 @@ function showTerminal(window) {
     window.minimized = false;
     workspace.activeWindow = window;
     window.onAllDesktops = windowWasOnAllDesktops;
+    currentTerminalLoseFocus = false;
 }
 function hideTerminal(window) {
     window.minimized = true;
@@ -61,7 +64,8 @@ let currentTerminal = null;
 function onCurrentTerminalActiveChanged() {
     if (currentTerminal !== null && !currentTerminal.active && !currentTerminal.minimized) {
         log('Current terminal window lost focus, hiding.');
-        hideTerminal(currentTerminal);
+        // hideTerminal(currentTerminal);
+        currentTerminalLoseFocus = true;
     }
 }
 function onCurrentTerminalWindowClosed(_topLevel, _deleted) {
@@ -118,7 +122,10 @@ function toggleTerminal() {
         log('Hotkey triggered without current terminal.');
         launchTerminal();
     } else {
-        if (window.minimized) {
+        if (currentTerminalLoseFocus) {
+            log('Hotkey triggered, showing terminal.');
+            showTerminal(window);
+        } else if (window.minimized) {
             log('Hotkey triggered, showing terminal.');
             showTerminal(window);
         } else {
