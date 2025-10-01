@@ -3,19 +3,19 @@
     <kcfgfile name=""/>
     <group name="">
         <entry name="windowNamePrefix" type="String">
-            <label>Prefix of the window name used for detecting the terminal</label>
+            <label>Prefix of the window name used for detecting the goldendict</label>
             <default>foot</default>
         </entry>
         <entry name="windowNameSuffix" type="String">
-            <label>Suffix of the window name used for detecting the terminal</label>
+            <label>Suffix of the window name used for detecting the goldendict</label>
             <default></default>
         </entry>
         <entry name="windowClass" type="String">
-            <label>Exact window class used for detecting the terminal</label>
+            <label>Exact window class used for detecting the goldendict</label>
             <default></default>
         </entry>
         <entry name="launchCommand" type="String">
-            <label>Command for launching the terminal application if the window can not be found</label>
+            <label>Command for launching the goldendict application if the window can not be found</label>
             <default>/usr/bin/foot</default>
         </entry>
     </group>

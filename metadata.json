@@ -1,10 +1,10 @@
 {
     "KPackageStructure": "KWin/Script",
     "KPlugin": {
-        "Id": "toggleterminal",
+        "Id": "togglegoldendict",
         "Version": "2.0.1",
-        "Name": "Toggle Terminal",
-        "Description": "Toggles terminal visibility using a hotkey.",
+        "Name": "Toggle Goldendict",
+        "Description": "Toggles goldendict visibility using a hotkey.",
         "Category": "Windows and Tasks",
         "Icon": "preferences-system-windows",
         "Authors": [
@@ -13,7 +13,7 @@
                 "Name": "Daniël van de Giessen"
             }
         ],
-        "Website": "https://github.com/DvdGiessen/kwin-toggleterminal",
+        "Website": "https://github.com/DvdGiessen/kwin-togglegoldendict",
         "License": "GPL-3.0",
         "ServiceTypes": [
             "KWin/Script",

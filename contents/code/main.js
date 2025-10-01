@@ -7,11 +7,11 @@ const config = {
 };
 
 function log(...data) {
-    console.log('[ToggleTerminal]', ...data);
+    console.log('[ToggleGoldendict]', ...data);
 }
 
 function loadConfiguration() {
-    config.windowNamePrefix = readConfig('windowNamePrefix', 'foot').toString();
+    config.windowNamePrefix = readConfig('windowNamePrefix', '').toString();
     config.windowNameSuffix = readConfig('windowNameSuffix', '').toString();
     config.windowClass = readConfig('windowClass', '').toString();
     config.launchCommand = readConfig('launchCommand', '/usr/bin/foot').toString();
@@ -20,8 +20,8 @@ function loadConfiguration() {
 options.configChanged.connect(loadConfiguration);
 loadConfiguration();
 
-// Helper functions for detecting and launching terminal based on configuration
-function isTerminal(window) {
+// Helper functions for detecting and launching goldendict based on configuration
+function isGoldendict(window) {
     return (
         window.caption.substr(0, config.windowNamePrefix.length) === config.windowNamePrefix
         &&
@@ -30,8 +30,8 @@ function isTerminal(window) {
         (config.windowClass === '' || window.resourceClass === config.windowClass)
     );
 }
-function launchTerminal() {
-    log('Calling dbus-app-launcher to launch terminal...');
+function launchGoldendict() {
+    log('Calling dbus-app-launcher to launch goldendict...');
     callDBus(
         'nl.dvdgiessen.dbusapplauncher',
         '/nl/dvdgiessen/DBusAppLauncher',
@@ -41,8 +41,8 @@ function launchTerminal() {
     );
 }
 
-// Functions for showing / hiding terminal
-function showTerminal(window) {
+// Functions for showing / hiding goldendict
+function showGoldendict(window) {
     const windowWasOnAllDesktops = window.onAllDesktops;
     workspace.sendClientToScreen(window, workspace.activeScreen);
     window.onAllDesktops = true;
@@ -50,81 +50,81 @@ function showTerminal(window) {
     workspace.activeWindow = window;
     window.onAllDesktops = windowWasOnAllDesktops;
 }
-function hideTerminal(window) {
+function hideGoldendict(window) {
     window.minimized = true;
 }
 
-// State: currently detected terminal
-let currentTerminal = null;
+// State: currently detected goldendict
+let currentGoldendict = null;
 
-// Callback for hiding the terminal if focus is lost
-function onCurrentTerminalActiveChanged() {
-    if (currentTerminal !== null && !currentTerminal.active && !currentTerminal.minimized) {
-        log('Current terminal window lost focus, hiding.');
-        hideTerminal(currentTerminal);
+// Callback for hiding the goldendict if focus is lost
+function onCurrentGoldendictActiveChanged() {
+    if (currentGoldendict !== null && !currentGoldendict.active && !currentGoldendict.minimized) {
+        log('Current goldendict window lost focus, hiding.');
+        hideGoldendict(currentGoldendict);
     }
 }
-function onCurrentTerminalWindowClosed(_topLevel, _deleted) {
-    log('Current terminal window was closed.');
-    currentTerminal = null;
+function onCurrentGoldendictWindowClosed(_topLevel, _deleted) {
+    log('Current goldendict window was closed.');
+    currentGoldendict = null;
 }
 
-// Getters/setters for the currently detected terminal
-function setTerminal(window) {
-    currentTerminal = window;
-    currentTerminal.activeChanged.connect(onCurrentTerminalActiveChanged);
-    currentTerminal.closed.connect(onCurrentTerminalWindowClosed);
+// Getters/setters for the currently detected goldendict
+function setGoldendict(window) {
+    currentGoldendict = window;
+    currentGoldendict.activeChanged.connect(onCurrentGoldendictActiveChanged);
+    currentGoldendict.closed.connect(onCurrentGoldendictWindowClosed);
 }
-function getTerminal() {
-    if (currentTerminal !== null) {
-        if (currentTerminal.deleted || !isTerminal(currentTerminal)) {
-            log('Current terminal no longer exists or qualifies:', currentTerminal);
-            currentTerminal = null;
+function getGoldendict() {
+    if (currentGoldendict !== null) {
+        if (currentGoldendict.deleted || !isGoldendict(currentGoldendict)) {
+            log('Current goldendict no longer exists or qualifies:', currentGoldendict);
+            currentGoldendict = null;
         }
     }
-    if (currentTerminal === null) {
-        // Fallback: try to find terminal amongst open windows
+    if (currentGoldendict === null) {
+        // Fallback: try to find goldendict amongst open windows
         for (const window of workspace.windowList()) {
-            if (isTerminal(window)) {
-                log('Found terminal amongst open windows:', window);
-                setTerminal(window);
+            if (isGoldendict(window)) {
+                log('Found goldendict amongst open windows:', window);
+                setGoldendict(window);
                 break;
             }
         }
     }
-    return currentTerminal;
+    return currentGoldendict;
 }
 
 // Handle window added and removed events
 function onWindowAdded(window) {
-    if (currentTerminal === null && isTerminal(window)) {
-        log('Setting new window as current terminal:', window);
-        setTerminal(window);
+    if (currentGoldendict === null && isGoldendict(window)) {
+        log('Setting new window as current goldendict:', window);
+        setGoldendict(window);
     }
 }
 function onWindowRemoved(window) {
-    if (currentTerminal === window) {
-        log('Current terminal window was removed.');
-        currentTerminal = null;
+    if (currentGoldendict === window) {
+        log('Current goldendict window was removed.');
+        currentGoldendict = null;
     }
 }
 workspace.windowAdded.connect(onWindowAdded);
 workspace.windowRemoved.connect(onWindowRemoved);
 
-// Callback for the terminal hotkey
-function toggleTerminal() {
-    const window = getTerminal();
+// Callback for the goldendict hotkey
+function toggleGoldendict() {
+    const window = getGoldendict();
     if (!window) {
-        log('Hotkey triggered without current terminal.');
-        launchTerminal();
+        log('Hotkey triggered without current goldendict.');
+        launchGoldendict();
     } else {
         if (window.minimized) {
-            log('Hotkey triggered, showing terminal.');
-            showTerminal(window);
+            log('Hotkey triggered, showing goldendict.');
+            showGoldendict(window);
         } else {
-            log('Hotkey triggered, hiding terminal.');
-            hideTerminal(window);
+            log('Hotkey triggered, hiding goldendict.');
+            hideGoldendict(window);
         }
     }
 }
-registerShortcut('ToggleTerminal', 'Toggle Terminal', 'Meta+`', toggleTerminal);
+registerShortcut('ToggleGoldendict', 'Toggle Goldendict', 'Meta+`', toggleGoldendict);

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
-    <class>KWin::ToggleTerminalConfigForm</class>
-    <widget class="QWidget" name="KWin::ToggleTerminalConfigForm">
+    <class>KWin::ToggleGoldendictConfigForm</class>
+    <widget class="QWidget" name="KWin::ToggleGoldendictConfigForm">
         <layout class="QGridLayout">
             <item row="0" column="0">
                 <widget class="QLabel">
@@ -13,7 +13,7 @@
             <item row="1" column="0">
                 <widget class="QLineEdit" name="kcfg_windowNamePrefix">
                     <property name="toolTip">
-                        <string>Prefix of the window name used for detecting the terminal.</string>
+                        <string>Prefix of the window name used for detecting the goldendict.</string>
                     </property>
                     <property name="statusTip">
                         <string>Window name prefix</string>
@@ -33,7 +33,7 @@
             <item row="3" column="0">
                 <widget class="QLineEdit" name="kcfg_windowNameSuffix">
                     <property name="toolTip">
-                        <string>Suffix of the window name used for detecting the terminal.</string>
+                        <string>Suffix of the window name used for detecting the goldendict.</string>
                     </property>
                     <property name="statusTip">
                         <string>Window name suffix</string>
@@ -53,7 +53,7 @@
             <item row="5" column="0">
                 <widget class="QLineEdit" name="kcfg_windowClassName">
                     <property name="toolTip">
-                        <string>Exact window class used for detecting the terminal.</string>
+                        <string>Exact window class used for detecting the goldendict.</string>
                     </property>
                     <property name="statusTip">
                         <string>Window class</string>
@@ -73,7 +73,7 @@
             <item row="7" column="0">
                 <widget class="QLineEdit" name="kcfg_launchCommand">
                     <property name="toolTip">
-                        <string>Command for launching the terminal application if the window can not be found.</string>
+                        <string>Command for launching the goldendict application if the window can not be found.</string>
                     </property>
                     <property name="statusTip">
                         <string>Launch command</string>
